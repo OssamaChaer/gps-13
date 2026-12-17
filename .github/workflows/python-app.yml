@@ -29,7 +29,7 @@ jobs:
         run: python -m pylint --fail-under=0 --fail-on=F,E,W main.py transform.py test.py
 
       - name: Run tests with coverage
-        run: python -m coverage run --source=main,transform test.py -v
+        run: python -m coverage run --source=. --omit=test.py test.py -v
 
       - name: Report coverage
         run: python -m coverage report --show-missing
